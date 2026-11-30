@@ -1,0 +1,10 @@
+#%RAML 1.0 Trait
+usage: Apply to operations that support request correlation.
+headers:
+  X-Correlation-Id:
+    type: string
+    required: false
+    minLength: 1
+    maxLength: 128
+    description: Optional caller-provided identifier for request tracing. If omitted, the API should generate one.
+    example: 2e8b3f53-5cf3-4f26-b0e6-24aaed1a2401

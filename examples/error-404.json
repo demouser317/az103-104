@@ -1,0 +1,8 @@
+{
+  "type": "https://api.example.com/errors/not-found",
+  "title": "Customer not found",
+  "status": 404,
+  "detail": "No customer exists with the supplied identifier.",
+  "instance": "/customer-sys-api/v1/customers/CUST-99999",
+  "correlationId": "2e8b3f53-5cf3-4f26-b0e6-24aaed1a2401"
+}

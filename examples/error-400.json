@@ -1,0 +1,8 @@
+{
+  "type": "https://api.example.com/errors/invalid-parameter",
+  "title": "Invalid request parameter",
+  "status": 400,
+  "detail": "One or more request parameters are invalid.",
+  "instance": "/customer-sys-api/v1/customers",
+  "correlationId": "2e8b3f53-5cf3-4f26-b0e6-24aaed1a2401"
+}

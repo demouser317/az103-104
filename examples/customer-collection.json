@@ -1,0 +1,28 @@
+{
+  "data": [
+    {
+      "customerId": "CUST-10001",
+      "firstName": "Alex",
+      "lastName": "Morgan",
+      "email": "alex.morgan@example.com",
+      "phone": "+14155550123",
+      "dateOfBirth": "1985-04-12",
+      "status": "ACTIVE",
+      "createdAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "customerId": "CUST-10002",
+      "firstName": "Jamie",
+      "lastName": "Lee",
+      "email": "jamie.lee@example.com",
+      "status": "ACTIVE",
+      "createdAt": "2024-02-02T08:15:00Z"
+    }
+  ],
+  "pagination": {
+    "limit": 20,
+    "offset": 0,
+    "total": 2,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "customerId": "CUST-10001",
+  "firstName": "Alex",
+  "lastName": "Morgan",
+  "email": "alex.morgan@example.com",
+  "phone": "+14155550123",
+  "dateOfBirth": "1985-04-12",
+  "status": "ACTIVE",
+  "createdAt": "2024-01-15T10:30:00Z"
+}

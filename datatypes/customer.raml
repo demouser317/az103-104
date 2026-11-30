@@ -1,0 +1,48 @@
+#%RAML 1.0 DataType
+ type: object
+ displayName: Customer
+ description: Customer information returned by the system API.
+additionalProperties: false
+properties:
+  customerId:
+    type: string
+    minLength: 1
+    description: Unique customer identifier.
+    example: CUST-10001
+  firstName:
+    type: string
+    minLength: 1
+    maxLength: 100
+    description: Customer's given name.
+    example: Alex
+  lastName:
+    type: string
+    minLength: 1
+    maxLength: 100
+    description: Customer's family name.
+    example: Morgan
+  email:
+    type: string
+    minLength: 3
+    maxLength: 254
+    description: Customer's email address.
+    example: alex.morgan@example.com
+  phone:
+    type: string
+    required: false
+    description: Customer's contact phone number in international format.
+    example: +14155550123
+  dateOfBirth:
+    type: date-only
+    required: false
+    description: Customer's date of birth in ISO 8601 date format.
+    example: 1985-04-12
+  status:
+    type: string
+    enum: [ ACTIVE, INACTIVE ]
+    description: Customer account status.
+    example: ACTIVE
+  createdAt:
+    type: datetime
+    description: Date and time the customer record was created, in RFC 3339 format.
+    example: 2024-01-15T10:30:00Z
