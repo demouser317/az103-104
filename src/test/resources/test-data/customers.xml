@@ -1,0 +1,18 @@
+<customers total="2">
+    <customer>
+        <customerId>CUST-10001</customerId>
+        <firstName>Alex</firstName>
+        <lastName>Morgan</lastName>
+        <email>alex.morgan@example.com</email>
+        <status>ACTIVE</status>
+        <createdAt>2024-01-15T10:30:00Z</createdAt>
+    </customer>
+    <customer>
+        <customerId>CUST-10002</customerId>
+        <firstName>Jamie</firstName>
+        <lastName>Lee</lastName>
+        <email>jamie.lee@example.com</email>
+        <status>ACTIVE</status>
+        <createdAt>2024-02-02T08:15:00Z</createdAt>
+    </customer>
+</customers>

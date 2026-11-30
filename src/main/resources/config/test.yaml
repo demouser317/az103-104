@@ -1,0 +1,15 @@
+http:
+  listener:
+    host: "0.0.0.0"
+    port: "8081"
+    basePath: "/api/*"
+customer:
+  backend:
+    protocol: "HTTP"
+    host: "customer-test.internal"
+    port: "8080"
+    customers:
+      path: "/customers"
+    responseTimeout: "30000"
+  pagination:
+    defaultLimit: "20"

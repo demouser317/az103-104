@@ -1,0 +1,11 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+    <http:listener-config name="Customer_Sys_API_Listener_Config" doc:name="Customer System API Listener">
+        <http:listener-connection host="${http.listener.host}" port="${http.listener.port}" />
+    </http:listener-config>
+
+    <http:request-config name="Customer_Backend_Request_Config" doc:name="Customer Backend HTTP Request">
+        <http:request-connection protocol="${customer.backend.protocol}" host="${customer.backend.host}" port="${customer.backend.port}" />
+    </http:request-config>
+
+    <configuration-properties doc:name="Environment Properties" file="config/${mule.env}.yaml" />
+</mule>

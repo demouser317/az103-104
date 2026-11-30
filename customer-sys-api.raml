@@ -1,7 +1,7 @@
 #%RAML 1.0
- title: customer-sys-api
- version: v1
- description: System API for retrieving customer information.
+title: customer-sys-api
+version: v1
+description: System API for retrieving customer information from the customer system.
 baseUri: https://api.example.com/customer-sys-api/{version}
 mediaType: application/json
 protocols: [ HTTPS ]
@@ -36,19 +36,16 @@ types:
         example: Morgan
     responses:
       200:
-        description: Customer list retrieved successfully.
         body:
           application/json:
             type: CustomerCollection
             example: !include examples/customer-collection.json
       400:
-        description: Invalid query parameter.
         body:
           application/json:
             type: Error
             example: !include examples/error-400.json
       500:
-        description: Unexpected server error.
         body:
           application/json:
             type: Error
@@ -65,25 +62,21 @@ types:
       description: Retrieve a customer by its unique identifier.
       responses:
         200:
-          description: Customer retrieved successfully.
           body:
             application/json:
               type: Customer
               example: !include examples/customer.json
         400:
-          description: Invalid customer identifier.
           body:
             application/json:
               type: Error
               example: !include examples/error-400.json
         404:
-          description: No customer exists with the supplied identifier.
           body:
             application/json:
               type: Error
               example: !include examples/error-404.json
         500:
-          description: Unexpected server error.
           body:
             application/json:
               type: Error

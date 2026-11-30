@@ -1,0 +1,39 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/documentation" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+    <flow name="get-customers-flow" doc:id="get-customers-flow">
+        <http:listener config-ref="Customer_Sys_API_Listener_Config" path="/customers" allowedMethods="GET" doc:name="GET Customers">
+            <http:response statusCode="#[vars.httpStatus default 200]" headers="#[{'Content-Type': 'application/json', 'X-Correlation-Id': vars.correlationId default correlationId}]" />
+        </http:listener>
+        <flow-ref name="initialize-correlation-id" doc:name="Initialize Correlation ID" />
+        <flow-ref name="get-customers-implementation" doc:name="Retrieve Customers" />
+    </flow>
+
+    <flow name="get-customer-by-id-flow" doc:id="get-customer-by-id-flow">
+        <http:listener config-ref="Customer_Sys_API_Listener_Config" path="/customers/{customerId}" allowedMethods="GET" doc:name="GET Customer By ID">
+            <http:response statusCode="#[vars.httpStatus default 200]" headers="#[{'Content-Type': 'application/json', 'X-Correlation-Id': vars.correlationId default correlationId}]" />
+        </http:listener>
+        <flow-ref name="initialize-correlation-id" doc:name="Initialize Correlation ID" />
+        <flow-ref name="get-customer-by-id-implementation" doc:name="Retrieve Customer By ID" />
+    </flow>
+
+    <flow name="get-customers-implementation" doc:id="get-customers-implementation">
+        <set-variable variableName="backendPath" value="#[p('customer.backend.customers.path')]" doc:name="Set Backend Customers Path" />
+        <set-variable variableName="backendQueryParams" value="#[attributes.queryParams ++ {limit: attributes.queryParams.limit default p('customer.pagination.defaultLimit'), offset: attributes.queryParams.offset default 0}]" doc:name="Set Backend Query Parameters" />
+        <logger level="INFO" doc:name="Log Customer Collection Request" message="#['Calling customer backend collection endpoint; correlationId=' ++ (vars.correlationId as String)]" />
+        <http:request method="GET" config-ref="Customer_Backend_Request_Config" path="#[vars.backendPath]" doc:name="Request Customers from Backend">
+            <http:query-params>#[vars.backendQueryParams]</http:query-params>
+        </http:request>
+        <ee:transform doc:name="Transform Customer XML Collection to JSON" resource="dw/customer-collection.dwl" />
+        <logger level="INFO" doc:name="Log Customer Collection Response" message="#['Customer collection response transformed; correlationId=' ++ (vars.correlationId as String)]" />
+        <error-handler ref="Global_Error_Handler" />
+    </flow>
+
+    <flow name="get-customer-by-id-implementation" doc:id="get-customer-by-id-implementation">
+        <set-variable variableName="customerId" value="#[attributes.uriParams.customerId default vars.customerId default '']" doc:name="Resolve Customer ID" />
+        <set-variable variableName="backendPath" value="#[p('customer.backend.customers.path') ++ '/' ++ vars.customerId]" doc:name="Set Backend Customer Path" />
+        <logger level="INFO" doc:name="Log Customer Lookup" message="#['Calling customer backend for customerId=' ++ (vars.customerId as String) ++ ', correlationId=' ++ (vars.correlationId default correlationId as String)]" />
+        <http:request method="GET" config-ref="Customer_Backend_Request_Config" path="#[vars.backendPath]" doc:name="Request Customer from Backend" />
+        <ee:transform doc:name="Transform Customer XML to JSON" resource="dw/customer.dwl" />
+        <logger level="INFO" doc:name="Log Customer Response" message="#['Customer response transformed; correlationId=' ++ (vars.correlationId default correlationId as String)]" />
+        <error-handler ref="Global_Error_Handler" />
+    </flow>
+</mule>

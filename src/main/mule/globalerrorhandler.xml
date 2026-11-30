@@ -1,0 +1,19 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+    <error-handler name="Global_Error_Handler" doc:name="Global Error Handler">
+        <on-error-continue type="HTTP:NOT_FOUND" logException="true">
+            <logger level="WARN" doc:name="Log Backend Customer Not Found" message="#['Customer backend returned 404; correlationId=' ++ (vars.correlationId default 'unavailable')]" />
+            <set-variable variableName="httpStatus" value="404" doc:name="Set HTTP Status 404" />
+            <set-payload doc:name="Build Not Found Error" value="#[{type: 'https://api.example.com/errors/not-found', title: 'Customer not found', status: 404, detail: 'No customer exists with the supplied identifier.', instance: attributes.requestPath default '/', correlationId: vars.correlationId default 'unavailable'}]" mimeType="application/json" />
+        </on-error-continue>
+        <on-error-continue type="HTTP:CONNECTIVITY, HTTP:TIMEOUT" logException="true">
+            <logger level="ERROR" doc:name="Log Backend Connectivity Error" message="#['Customer backend unavailable; correlationId=' ++ (vars.correlationId default 'unavailable') ++ ', error=' ++ (error.description default 'unknown')]" />
+            <set-variable variableName="httpStatus" value="502" doc:name="Set HTTP Status 502" />
+            <set-payload doc:name="Build Backend Error" value="#[{type: 'https://api.example.com/errors/backend-unavailable', title: 'Customer service unavailable', status: 502, detail: 'The customer service could not be reached.', instance: attributes.requestPath default '/', correlationId: vars.correlationId default 'unavailable'}]" mimeType="application/json" />
+        </on-error-continue>
+        <on-error-continue type="ANY" logException="true">
+            <logger level="ERROR" doc:name="Log Unhandled Error" message="#['Unhandled customer API error; correlationId=' ++ (vars.correlationId default 'unavailable') ++ ', error=' ++ (error.description default 'unknown')]" />
+            <set-variable variableName="httpStatus" value="500" doc:name="Set HTTP Status 500" />
+            <set-payload doc:name="Build Internal Error" value="#[{type: 'https://api.example.com/errors/internal-server-error', title: 'Internal server error', status: 500, detail: 'An unexpected error occurred while processing the request.', instance: attributes.requestPath default '/', correlationId: vars.correlationId default 'unavailable'}]" mimeType="application/json" />
+        </on-error-continue>
+    </error-handler>
+</mule>

@@ -1,0 +1,73 @@
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+    <munit:config name="munit" />
+
+    <munit:test name="get-customer-by-id-success-test" description="Maps a valid backend XML customer to the RAML customer JSON shape.">
+        <munit:behavior>
+            <munit-tools:mock-when processor="http:request">
+                <munit-tools:with-attributes>
+                    <munit-tools:with-attribute attributeName="doc:name" whereValue="Request Customer from Backend" />
+                </munit-tools:with-attributes>
+                <munit-tools:then-return>
+                    <munit-tools:payload value="#[readUrl('classpath://test-data/customer.xml', 'application/xml')]" mediaType="application/xml" />
+                    <munit-tools:attributes value="#[{statusCode: 200, headers: {'Content-Type': 'application/xml'}}]" />
+                </munit-tools:then-return>
+            </munit-tools:mock-when>
+        </munit:behavior>
+        <munit:execution>
+            <set-variable variableName="customerId" value="CUST-10001" />
+            <set-variable variableName="correlationId" value="test-correlation-id" />
+            <flow-ref name="get-customer-by-id-implementation" />
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that expression="#[payload.customerId]" is="#[MunitTools::equalTo('CUST-10001')]" />
+            <munit-tools:assert-that expression="#[payload.email]" is="#[MunitTools::equalTo('alex.morgan@example.com')]" />
+            <munit-tools:assert-that expression="#[payload.status]" is="#[MunitTools::equalTo('ACTIVE')]" />
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="get-customer-by-id-not-found-test" description="Returns a structured 404 error when the backend has no customer.">
+        <munit:behavior>
+            <munit-tools:mock-when processor="http:request">
+                <munit-tools:with-attributes>
+                    <munit-tools:with-attribute attributeName="doc:name" whereValue="Request Customer from Backend" />
+                </munit-tools:with-attributes>
+                <munit-tools:then-return>
+                    <munit-tools:payload value="#[readUrl('classpath://test-data/customer-not-found.xml', 'application/xml')]" mediaType="application/xml" />
+                    <munit-tools:attributes value="#[{statusCode: 404, headers: {'Content-Type': 'application/xml'}}]" />
+                </munit-tools:then-return>
+            </munit-tools:mock-when>
+        </munit:behavior>
+        <munit:execution>
+            <set-variable variableName="customerId" value="CUST-99999" />
+            <set-variable variableName="correlationId" value="test-correlation-id" />
+            <flow-ref name="get-customer-by-id-implementation" />
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that expression="#[vars.httpStatus]" is="#[MunitTools::equalTo(404)]" />
+            <munit-tools:assert-that expression="#[payload.status]" is="#[MunitTools::equalTo(404)]" />
+            <munit-tools:assert-that expression="#[payload.title]" is="#[MunitTools::equalTo('Customer not found')]" />
+        </munit:validation>
+    </munit:test>
+
+    <munit:test name="get-customers-success-test" description="Maps backend XML customer collection and pagination to JSON.">
+        <munit:behavior>
+            <munit-tools:mock-when processor="http:request">
+                <munit-tools:with-attributes>
+                    <munit-tools:with-attribute attributeName="doc:name" whereValue="Request Customers from Backend" />
+                </munit-tools:with-attributes>
+                <munit-tools:then-return>
+                    <munit-tools:payload value="#[readUrl('classpath://test-data/customers.xml', 'application/xml')]" mediaType="application/xml" />
+                    <munit-tools:attributes value="#[{statusCode: 200, headers: {'Content-Type': 'application/xml'}}]" />
+                </munit-tools:then-return>
+            </munit-tools:mock-when>
+        </munit:behavior>
+        <munit:execution>
+            <set-variable variableName="correlationId" value="test-correlation-id" />
+            <flow-ref name="get-customers-implementation" />
+        </munit:execution>
+        <munit:validation>
+            <munit-tools:assert-that expression="#[sizeOf(payload.data)]" is="#[MunitTools::equalTo(2)]" />
+            <munit-tools:assert-that expression="#[payload.pagination.total]" is="#[MunitTools::equalTo(2)]" />
+        </munit:validation>
+    </munit:test>
+</mule>
