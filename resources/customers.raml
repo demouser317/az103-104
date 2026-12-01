@@ -1,0 +1,24 @@
+#%RAML 1.0 Resource
+
+description: Retrieve a customer record from the customer system.
+get:
+  is: [ common.correlation-id ]
+  description: Retrieve customer data for the supplied customer identifier.
+  queryParameters:
+    customerId:
+      type: string
+      required: true
+      minLength: 1
+      maxLength: 50
+      pattern: ^[A-Za-z0-9][A-Za-z0-9-]*$
+      description: Unique identifier of the customer to retrieve.
+      example: CUST-10001
+  responses:
+    200:
+      body:
+        application/json:
+          type: Customer
+          example: !include ../examples/customer.json
+    400: !include ../errors/error-400.raml
+    404: !include ../errors/error-404.raml
+    500: !include ../errors/error-500.raml

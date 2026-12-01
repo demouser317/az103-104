@@ -3,6 +3,6 @@
   "title": "Internal server error",
   "status": 500,
   "detail": "An unexpected error occurred while processing the request.",
-  "instance": "/customer-sys-api/v1/customers",
+  "instance": "/customer-sys-api/v1/customers?customerId=CUST-10001",
   "correlationId": "2e8b3f53-5cf3-4f26-b0e6-24aaed1a2401"
 }

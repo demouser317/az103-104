@@ -1,7 +1,9 @@
 #%RAML 1.0
+
+---
 title: customer-sys-api
 version: v1
-description: System API for retrieving customer information from the customer system.
+description: System API for retrieving customer information by customer identifier.
 baseUri: https://api.example.com/customer-sys-api/{version}
 mediaType: application/json
 protocols: [ HTTPS ]
@@ -11,73 +13,6 @@ uses:
 
 types:
   Customer: !include datatypes/customer.raml
-  CustomerCollection: !include datatypes/customer-collection.raml
   Error: !include datatypes/error.raml
 
-/customers:
-  get:
-    is: [ common.correlation-id, common.pagination ]
-    description: Retrieve a paginated list of customers. Optional filters are combined using AND semantics.
-    queryParameters:
-      email:
-        type: string
-        required: false
-        description: Filter by exact email address.
-        example: alex.morgan@example.com
-      firstName:
-        type: string
-        required: false
-        description: Filter by exact first name.
-        example: Alex
-      lastName:
-        type: string
-        required: false
-        description: Filter by exact last name.
-        example: Morgan
-    responses:
-      200:
-        body:
-          application/json:
-            type: CustomerCollection
-            example: !include examples/customer-collection.json
-      400:
-        body:
-          application/json:
-            type: Error
-            example: !include examples/error-400.json
-      500:
-        body:
-          application/json:
-            type: Error
-            example: !include examples/error-500.json
-  /{customerId}:
-    uriParameters:
-      customerId:
-        type: string
-        minLength: 1
-        description: Unique customer identifier.
-        example: CUST-10001
-    get:
-      is: [ common.correlation-id ]
-      description: Retrieve a customer by its unique identifier.
-      responses:
-        200:
-          body:
-            application/json:
-              type: Customer
-              example: !include examples/customer.json
-        400:
-          body:
-            application/json:
-              type: Error
-              example: !include examples/error-400.json
-        404:
-          body:
-            application/json:
-              type: Error
-              example: !include examples/error-404.json
-        500:
-          body:
-            application/json:
-              type: Error
-              example: !include examples/error-500.json
+/customers: !include resources/customers.raml
